@@ -2,7 +2,8 @@
 
 # Capital Boost
 
-**Copy-trading for Polymarket. Pick a trader, set your limits, and your Deposit Wallet mirrors their trades in seconds.**
+**Copy-trading for Polymarket that shows who is actually worth copying.**<br>
+A live copy lab tests 150 active traders around the clock, with real delay, slippage and fees. Pick from the ones whose results survive copying, and your Deposit Wallet mirrors their trades in seconds.
 
 [**Open the app →**](https://capital-boost.vercel.app)
 
@@ -13,7 +14,7 @@
 
 English · [Русский](README.ru.md)
 
-<img src="docs/en/overview.png" alt="Capital Boost dashboard" width="900">
+<img src="docs/en/lab.png" alt="Capital Boost copy lab: traders ranked by what a copier makes" width="900">
 
 </div>
 
@@ -26,6 +27,25 @@ Capital Boost watches the Polymarket wallets you choose and places the same trad
 Paste any trader's wallet address or pick one from the built-in leaderboard in one click. The engine detects each new trade within seconds, sizes it by your rules, and either simulates it (paper mode) or places a real order from your own Polymarket Deposit Wallet (live mode).
 
 Your money never leaves your wallet. Capital Boost trades through a Polymarket **session key**: it can place orders, but it **cannot withdraw**.
+
+## The copy lab: rankings by what a copier makes
+
+The Polymarket leaderboard shows what traders made. It doesn't show what **you** would make copying them. You see a trade seconds later, the price has moved, part of the order fills, and fees come on top. For fast traders that gap eats the whole edge.
+
+The copy lab measures that gap for you, continuously:
+
+- **Who gets in.** Every few hours it screens traders from the Polymarket leaderboard and the live trade stream. It keeps those with steady activity (several trades a day, most days of the week) and drops market makers and HFT, which can't be copied. Markets shorter than 15 minutes are left out.
+- **How they're tested.** Each trader gets several virtual $1,000 accounts copying every trade with $20, in real time:
+  - **Ideal** copies at the trader's own price, with no delay and no fees: the ceiling.
+  - **2 s, 10 s and 30 s** copy after that delay, against the live order book, with Polymarket and Capital Boost fees, the minimum order size and a slippage limit. Trades whose price ran away are skipped, just like in a real copy.
+- **What you see.** Copy return next to the ideal return, **retention** (how much of the ideal result actually reaches a copier), number of copies, win rate and max drawdown, for 7 days, 30 days or all time. Open any trader to see the copy account's equity curve, how results change with delay, and every trade with the price the copy got or the reason it was skipped.
+- **Honest statistics.** Traders with too few copies aren't ranked yet. Trades the lab saw too late aren't counted against the trader. Sells follow the trader proportionally, and resolved markets pay out.
+
+One click on **Copy** opens the setup for that trader, with your own size and limits.
+
+<p>
+<img src="docs/en/lab-phone.png" width="300" alt="Copy lab on a phone">
+</p>
 
 ## How it works
 
@@ -115,7 +135,7 @@ Fees are charged through Polymarket's builder program on live copies only. The n
 ## FAQ
 
 **Will my results match the trader's?**
-No. Copies happen seconds later, at the price available then, and can be partially filled or skipped if the price moved past your limit. The copy feed shows exactly what happened to each trade.
+No. Copies happen seconds later, at the price available then, and can be partially filled or skipped if the price moved past your limit. That is exactly what the copy lab measures: its retention column shows how much of a trader's result reaches a copier. The copy feed shows what happened to each of your own trades.
 
 **Can I try it without money?**
 Yes. Paper mode simulates fills against the live order book, with the same detection and the same rules, but places no orders.
@@ -135,4 +155,4 @@ Public beta. Live trading is on for everyone. It's early software, so **only dep
 
 ---
 
-<sub>Screenshots use demo data. Capital Boost is an independent project and is not affiliated with or endorsed by Polymarket. Nothing here is financial advice.</sub>
+<sub>Screenshots use demo data; the live copy lab builds its statistics from the day it starts. Capital Boost is an independent project and is not affiliated with or endorsed by Polymarket. Nothing here is financial advice.</sub>
