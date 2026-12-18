@@ -3,7 +3,7 @@
 # Capital Boost
 
 **Copy-trading for Polymarket that shows who is actually worth copying.**<br>
-A live copy lab tests 150 active traders around the clock, with real delay, slippage and fees. Pick from the ones whose results survive copying, and your Deposit Wallet mirrors their trades in seconds.
+A live copy lab tests up to 150 active traders around the clock, with real delay, slippage and fees. Pick from the ones whose results survive copying, and your Deposit Wallet mirrors their trades in seconds.
 
 [**Open the app →**](https://capital-boost.vercel.app)
 
